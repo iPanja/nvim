@@ -64,6 +64,22 @@ On a new machine, start Neovim 0.12+ with Git, ripgrep, a Nerd Font, Node.js, np
 
 Reopen Neovim after setup. Install the toolchains your projects use separately. Use `gd` for definitions, `grr` for references, `K` for hover, `gra` for code actions, and `[d` or `]d` for diagnostics. Completion uses server triggers. Press `Ctrl-x Ctrl-o` to request suggestions manually and `Ctrl-y` to accept.
 
+Press `Space c` and pause for the **Code** menu. Shortcuts depend on the servers attached to this buffer. When the last one disconnects, `gd` and `gD` return to their built-in declaration searches. `Space fs` still lists symbols when a Tree-sitter parser is available.
+
+Definitions, declarations, type definitions, references, and calls jump directly to a single result. Use `Ctrl-o` to go back. Multiple results open a preview picker. Use `Ctrl-v`, `Ctrl-s`, or `Ctrl-t` to open a result in a vertical split, horizontal split, or tab.
+
+| Keys | Action |
+| --- | --- |
+| `gd`, `gD`, `gy` | Go to definition, declaration, or type definition |
+| `Space cr` | Find references to the symbol under the cursor |
+| `Space ci`, `Space co` | Find callers of this function, or the functions it calls |
+| `Space cs`, `Space cS` | Find symbols in this buffer or the workspace (LSP) |
+| `Space cd` | List diagnostics in this buffer |
+| `Space ca`, `Space cn` | Show code actions for the cursor or selection, or rename a symbol in Normal mode |
+| `Space cf` | Format the buffer in Normal mode or a character or line selection in Visual mode, depending on server support |
+
+Neovim's defaults remain available for implementations (`gri`), rename (`grn`), code actions (`gra`), code lenses (`grx`), and document symbols (`gO`).
+
 ## Review and handoff
 
 Start with `Space gg`. The review groups committed branch changes, staged edits, unstaged edits, and untracked text files in one scrollable view. A file can appear in multiple sections. Without a known remote default branch, this opens local changes. Use `Space gc` to specify a base.
@@ -110,4 +126,4 @@ For more details, see `:help vim.pack` or the [Neovim package guide](https://neo
 
 All six sections of [REQUIREMENTS.md](REQUIREMENTS.md) have an initial implementation. Start with a real task. Try `Space gg` in a project with commits, search changes with `Space gs`, add a note with `Space aa`, and copy the feedback with `Space ay`. Check whether the folding and explorer contrast help you read the code. These interactions still need hands-on feedback.
 
-For the next change, describe one thing that got in the way and the behavior you want. Update the goal here and the matching requirement when it changes. Prefer existing defaults, document any new shortcuts, and follow the [implementation checks](REQUIREMENTS.md#implementation-checks). Leave formatting, automatic pairing, and persistent review tracking for a concrete need.
+For the next change, describe one thing that got in the way and the behavior you want. Update the goal here and the matching requirement when it changes. Prefer existing defaults, document any new shortcuts, and follow the [implementation checks](REQUIREMENTS.md#implementation-checks). Leave automatic formatting, automatic pairing, and persistent review tracking for a concrete need.

@@ -2,6 +2,7 @@ require("which-key").setup({
 	spec = {
 		{ "<leader>a", group = "Agent", mode = { "n", "x" } },
 		{ "<leader>b", group = "Buffers" },
+		{ "<leader>c", group = "Code", mode = { "n", "x" } },
 		{ "<leader>f", group = "Find" },
 		{ "<leader>g", group = "Git review" },
 		{ "<leader>t", group = "Tabs" },

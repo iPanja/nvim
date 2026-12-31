@@ -26,6 +26,9 @@ Build toward the [goals](README.md) one stage at a time. These are targets, not 
 ## 4. Language support
 
 - Support Lua, Go, Rust, TypeScript/JavaScript (including TSX and JSX), and Python with navigation, diagnostics, and completion. Add formatting, pairing, and server overrides as needed.
+- Map definition, declaration, and type definition to plain keys. Group references, callers, callees, LSP buffer and workspace symbols, buffer diagnostics, code actions, rename, and manual formatting under `Space c` (Code). Show the group in Normal and Visual modes for available actions.
+- Keep mappings buffer-local while a supporting server is attached. Check buffer and selection formatting separately. Never format the whole buffer from a selection. Preserve built-in jumps and Tree-sitter symbols without a server.
+- For definition, declaration, type definition, reference, and call navigation, jump directly to one result and preview multiple results in the picker.
 
 ## 5. Git and local review
 
