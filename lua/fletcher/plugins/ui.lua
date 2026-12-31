@@ -27,17 +27,21 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
 			return
 		end
 		local lang = vim.treesitter.language.get_lang(vim.bo[ev.buf].filetype)
-		if not lang or not vim.treesitter.language.add(lang) then
-			return
-		end
-		if not vim.treesitter.highlighter.active[ev.buf] then
+		local loaded = lang and vim.treesitter.language.add(lang)
+		if loaded and not vim.treesitter.highlighter.active[ev.buf] then
 			vim.treesitter.start(ev.buf, lang)
 		end
-		if lang ~= "markdown" and lang ~= "diff" and vim.treesitter.query.get(lang, "folds") then
+		-- Window-local fold options persist across buffer switches.
+		if loaded and lang ~= "markdown" and lang ~= "diff" and vim.treesitter.query.get(lang, "folds") then
+			vim.wo.foldenable = true
 			vim.wo.foldmethod = "expr"
 			vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 			vim.wo.foldtext = ""
 			vim.wo.foldlevel = 0
+		else
+			vim.wo.foldenable = false
+			vim.wo.foldmethod = "manual"
+			vim.wo.foldexpr = "0"
 		end
 	end,
 })
