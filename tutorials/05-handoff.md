@@ -8,6 +8,10 @@ Put the cursor on a relevant line and press `Space al`. Paste into a draft in T3
 
 For a range, press `V` on the first line, then `2j` to include the next two lines. Press `Space al` to copy a reference such as `src/orders.ts:42-44`. In a patch, select lines on the same side of one hunk. A reference to removed code includes `(old)`. A section label may follow it.
 
+## Turn an explanation into a review note
+
+If you're unsure about a change, press `Enter` on an added line in the patch to open the source. Use `Space ae` on a diagnostic or select code and press `Space aq` to [ask a mentor](07-mentor.md). Check the explanation against the code, hide the chat with `Space at`, and press `Space aa` on the relevant source line. Write the specific question or change you want the agent to address. Chat messages stay separate from your review notes.
+
 ## Collect two comments
 
 1. In the patch, move to a changed line, away from the file or hunk header. Press `Space aa`. A notes pane opens with a Markdown bullet and a reference already filled in. You're in Insert mode.
@@ -40,4 +44,4 @@ If both you and the agent edited the same file, keep your unsaved work when prom
 
 **Repeat** — Add a comment, hide it, add another, reopen the notes, and paste both into one draft.
 
-[All lessons](README.md) · [Back to review](04-review.md)
+[All lessons](README.md) · [Back to review](04-review.md) · [Next — Read diagnostics](06-diagnostics.md)

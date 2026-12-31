@@ -8,8 +8,8 @@ Use a repo with at least two commits. You can do this in the Neovim config check
 
 1. Run `git log -2 --oneline` in the terminal. The first entry is the commit you'll inspect. Start `nvim` there and open a source file with `Space ff`.
 2. Press `Space gb`. At **Review base**, clear any prefilled text with `Ctrl-u`, type `HEAD~1`, and press `Enter`. Git calls the current commit `HEAD`. Here you're comparing it with its first parent.
-3. Press `gg` **without Space** to go to the top of the patch, then `]c` to reach the first hunk. A **hunk** is a group of nearby changes in a file. Look for `@@` marking the hunk, `+` for added lines, and `-` for removed lines. Unchanged lines around them give context.
-4. Press `]c` again, then `[c` to go back. With only one hunk you may wrap around to it. Try `]C` with uppercase C to move by smaller blocks of changed lines.
+3. Press `gg` **without Space** to go to the top of the patch, then `Space gj` to reach the first hunk. A **hunk** is a group of nearby changes in a file. Look for `@@` marking the hunk, `+` for added lines, and `-` for removed lines. Unchanged lines around them give context.
+4. Press `Space gj` again, then `Space gk` to go back. With only one hunk you may wrap around to it. The plugin also accepts `]c` and `[c` for these jumps. Try `]C` with uppercase C to move by smaller blocks of changed lines.
 5. Pick a distinctive word on a changed line. Press `Space gs`, type the word, and press `Enter`. You should land **in the patch**, even if the word was deleted. Press `q` in the review to close it when you're done.
 
 These steps only inspect changes. Avoid `dp` and `do` in a review while practicing. The plugin uses them to stage and unstage changes.
@@ -32,7 +32,7 @@ Run `git status --short --branch` in the terminal first. Check the branch and wh
 1. Check the PR's **head** (the proposed branch and latest commit) and **base** (the branch it would merge into). Open the checkout for the head branch. If you need a separate checkout, use your usual Git tools first.
 2. In that directory, check `git status --short --branch` and `git log -1 --oneline`. Confirm the commit matches the PR. If your base is on `origin`, run `git fetch origin` to refresh remote references. Fetching doesn't switch branches or update the checked-out files.
 3. Start Neovim, open a file, and press `Space gb`. For a PR targeting `main` on `origin`, enter `origin/main`. For a PR targeting `develop`, enter `origin/develop`. The base is the destination branch. Entering the PR branch itself can produce an empty review.
-4. Press `Space gf` to scan the changed files. Start with a test or entry point. Select it with `Enter`, then use `]c` and `[c` to read nearby changes. Use `za` to collapse a bulky file and `zR` to expand all files.
+4. Press `Space gf` to scan the changed files. Start with a test or entry point. Select it with `Enter`, then use `Space gj` and `Space gk` to read nearby changes. Use `za` to collapse a bulky file and `zR` to expand all files.
 5. Search a changed function name with `Space gs`. Compare the implementation with its tests. Use [review notes](05-handoff.md) for questions. Post comments or approve the PR in your hosting app separately.
 
 For a file list that stays open, run `:copen`. This opens Neovim's **quickfix** window. Pick a file with `Enter` to jump to it in the patch. Use `:cnext` and `:cprev` to move between files, then `:cclose` to hide the list.
@@ -53,6 +53,6 @@ For a file list that stays open, run `:copen`. This opens Neovim's **quickfix** 
 
 **Where it comes from** — The [review config](../lua/fletcher/plugins/review.lua) defines the `Space g` shortcuts. The diffs-collection plugin generates the patch and handles hunk jumps, refresh, and opening source. Quickfix, split windows, and fold commands are native. See `:help diffs-collection` for the plugin guide.
 
-**Repeat** — Choose a scope, find a file, jump a hunk, search changed lines, split, inspect source, and return to the same patch.
+**Repeat** — Choose a scope, find a file, jump forward and back with `Space gj` and `Space gk`, search changed lines, split, inspect source, and return to the same patch.
 
 [All lessons](README.md) · [Next — Hand off feedback](05-handoff.md)

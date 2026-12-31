@@ -2,6 +2,8 @@ vim.g.diffs_review = { layout = "unified" }
 
 vim.pack.add({
 	"https://github.com/folke/snacks.nvim",
+	"https://github.com/nvim-lua/plenary.nvim",
+	"https://github.com/olimorris/codecompanion.nvim",
 	"https://github.com/shaunsingh/nord.nvim",
 	"https://github.com/nvim-tree/nvim-web-devicons",
 	"https://github.com/nvim-lualine/lualine.nvim",
@@ -17,3 +19,4 @@ require("fletcher.plugins.ui")
 require("fletcher.plugins.navigation")
 require("fletcher.plugins.languages")
 require("fletcher.plugins.review")
+require("fletcher.plugins.mentor")

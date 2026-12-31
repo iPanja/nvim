@@ -25,6 +25,7 @@ leader("wl", "<C-w>l", "Focus right")
 leader("wp", "<C-w>p", "Previous window")
 leader("wv", "<C-w>v", "Split vertically")
 leader("ws", "<C-w>s", "Split horizontally")
+leader("we", "<C-w>=", "Equalize window sizes")
 leader("w=", "<C-w>=", "Equalize window sizes")
 leader("wc", "<C-w>c", "Close window")
 

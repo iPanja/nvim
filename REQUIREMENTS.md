@@ -8,7 +8,7 @@ Build toward the [goals](README.md) one stage at a time. These are targets, not 
 - Enable `vim.loader` in `init.lua`. Under the Neovim config root, use `lua/fletcher/config` for settings, `utils` for shared helpers, and `plugins` grouped by purpose.
 - Use Space for both leaders, `unnamedplus` for the system clipboard, and hard tabs four columns wide.
 - Show absolute numbers on the current line and relative numbers elsewhere. Highlight the cursor line, disable wrapping, and keep the sign column visible.
-- Use native splits and jump history. Group window, buffer, and tab navigation under Space in WhichKey. Document custom mappings and keep buffer closing independent of the split layout.
+- Use native splits and jump history. Group window, buffer, and tab navigation under Space in WhichKey. Prefer a tap of Space followed by lowercase letters for frequent actions on both a standard laptop and the main layer of the Iris CE. Provide `Space we` alongside `Space w=` for equalizing panes. Document custom mappings and keep buffer closing independent of the split layout.
 - Maintain short, task-based [tutorials](tutorials/README.md) for beginners. Distinguish native commands, plugin behavior, and custom shortcuts. Include a repeatable exercise and keep examples in sync with workflow changes.
 
 ## 2. Workspace and navigation
@@ -22,25 +22,29 @@ Build toward the [goals](README.md) one stage at a time. These are targets, not 
 
 - Start with a readable theme and clear file, branch, and worktree context. Use Nerd Font icons in the tabline, statusline, completion menu, and explorer.
 - Keep explorer filenames high contrast across themes, including hidden and Git-modified files. Preserve colored icons and Git status indicators.
-- Use Tree-sitter where supported. Try opening source files with function bodies folded and signatures visible. Make expansion easy and keep review diffs readable.
+- Use Tree-sitter where supported. Open source files expanded and keep manual fold controls available. Disable folding in picker previews so the selected line stays visible. Keep review diffs readable.
 
 ## 4. Language support
 
 - Support Lua, Go, Rust, TypeScript/JavaScript (including TSX and JSX), and Python with navigation, diagnostics, and completion. Add formatting, pairing, and server overrides as needed.
-- Map definition, declaration, and type definition to plain keys. Group references, callers, callees, LSP buffer and workspace symbols, buffer diagnostics, code actions, rename, and manual formatting under `Space c` (Code). Show the group in Normal and Visual modes for available actions.
+- Map definition, declaration, and type definition to plain keys. Group references, callers, callees, LSP buffer and workspace symbols, diagnostics, code actions, rename, and manual formatting under `Space c` (Code). Show the group in Normal and Visual modes for available actions.
+- Keep diagnostic signs and underlines. Add `Space cj` and `Space ck` for next and previous diagnostics while preserving native `]d` and `[d`. Show full messages and sources on demand for the current line (`Space cl`). Use `Space ct` to toggle native virtual lines for the current line across the session, off at startup. Keep the popup available in either state. Preview reported diagnostics in the current buffer (`Space cd`) or project (`Space cD`) without starting a scan.
 - Keep mappings buffer-local while a supporting server is attached. Check buffer and selection formatting separately. Never format the whole buffer from a selection. Preserve built-in jumps and Tree-sitter symbols without a server.
 - For definition, declaration, type definition, reference, and call navigation, jump directly to one result and preview multiple results in the picker.
 
 ## 5. Git and local review
 
 - Review from a fresh Neovim session in the existing checkout without needing a PR or running agent. Show the scope. Prefer the combined change from the chosen merge base through the working tree, including untracked files. Allow local-only or committed-only review. If the base is unknown, show local changes and offer base selection.
-- Prefer a scrollable patch, a toggleable file list, collapsible bulky changes, and jumps to source and back. Side-by-side comparison is optional.
+- Prefer a scrollable patch, a toggleable file list, collapsible bulky changes, and jumps to source and back. In unified reviews, map `Space gj` and `Space gk` to the plugin’s next and previous hunk jumps (`]c` and `[c`). Side-by-side comparison is optional.
 - Find changed files or search only added and removed lines. Keep deleted matches accessible in the diff. Start with existing Git tools for repository operations.
 
 ## 6. Agent handoff and verification
 
 - Copy repository-relative paths with optional line ranges. Collect optional line comments as editable Markdown for the clipboard, identifying old lines when needed. Avoid persistent review tracking.
-- Keep agent tools and test runs external. Make it easy to jump to a reported file and line.
+- Keep orchestration and test runs external. Make it easy to jump to a reported file and line.
+- Offer on-demand CodeCompanion mentor chats rooted in the worktree. Default to OpenCode and let `Space am` choose Codex or Claude Code for new chats. Use `Space at` to toggle the last conversation and `Space ao` in chat for provider mode and model options.
+- Draft questions (`Space aq`), explanations (`Space ax`) and project practice comparisons (`Space ab`) from the current line or selection. Include live text and line diagnostics for `Space ae`. Show the draft before sending. Read the editable [teaching prompt](prompts/mentor.md) for each new chat and support quick and deep answers.
+- Request discussion-oriented agent modes by default, show agent approval requests, and allow switching to edits on explicit request. Keep credentials outside the repo.
 
 ## Environment
 

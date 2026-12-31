@@ -86,6 +86,8 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
 		local text = "strpart(getline(v:lnum), get(b:, 'diffs_rail_width', 0))"
 		vim.wo.foldexpr = text .. " =~# '^diff --git ' ? '>1' : " .. text .. " =~# '^# ' ? 0 : '='"
 		vim.wo.foldlevel = 1
+		map("n", "<leader>gj", "]c", { buffer = ev.buf, remap = true, desc = "Next diff hunk" })
+		map("n", "<leader>gk", "[c", { buffer = ev.buf, remap = true, desc = "Previous diff hunk" })
 		map("n", "<leader>gs", changed_lines, { buffer = ev.buf, desc = "Search changed lines" })
 		map("n", "<leader>gf", function()
 			Snacks.picker.qflist({ main = { current = true } })

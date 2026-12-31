@@ -24,11 +24,13 @@ require("snacks").setup({
 	explorer = { enabled = true },
 	picker = {
 		enabled = true,
+		win = { preview = { wo = { foldenable = false } } },
 		sources = {
 			explorer = explorer,
 			files = search,
 			grep = search,
 			grep_word = search,
+			diagnostics = { cwd = workspace.root, filter = { cwd = true } },
 			recent = { cwd = workspace.root, filter = { cwd = true } },
 		},
 	},

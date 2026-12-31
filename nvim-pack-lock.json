@@ -1,5 +1,9 @@
 {
   "plugins": {
+    "codecompanion.nvim": {
+      "rev": "3e4d94bbeede7799021c74ff23b46ec7878c1e05",
+      "src": "https://github.com/olimorris/codecompanion.nvim"
+    },
     "diffs-collection.nvim": {
       "rev": "7582dcad7e46d72f3414fed77b634f9e3ddda307",
       "src": "https://github.com/barrettruth/diffs-collection.nvim"
@@ -35,6 +39,10 @@
     "nvim-web-devicons": {
       "rev": "1058ecdb7f3b6395dd464b02581ee0e4b1ff44d9",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
+    },
+    "plenary.nvim": {
+      "rev": "74b06c6c75e4eeb3108ec01852001636d85a932b",
+      "src": "https://github.com/nvim-lua/plenary.nvim"
     },
     "snacks.nvim": {
       "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",

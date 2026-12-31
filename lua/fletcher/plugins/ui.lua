@@ -19,7 +19,7 @@ require("lualine").setup({
 	tabline = { lualine_a = { "buffers" } },
 })
 
--- Start with a structural overview in source files with folding queries.
+-- Keep Tree-sitter folds available without hiding source lines on open.
 vim.api.nvim_create_autocmd("BufWinEnter", {
 	group = vim.api.nvim_create_augroup("FletcherStructure", { clear = true }),
 	callback = function(ev)
@@ -33,11 +33,11 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
 		end
 		-- Window-local fold options persist across buffer switches.
 		if loaded and lang ~= "markdown" and lang ~= "diff" and vim.treesitter.query.get(lang, "folds") then
-			vim.wo.foldenable = true
+			vim.wo.foldenable = not vim.w.snacks_picker_preview
 			vim.wo.foldmethod = "expr"
 			vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 			vim.wo.foldtext = ""
-			vim.wo.foldlevel = 0
+			vim.wo.foldlevel = 99
 		else
 			vim.wo.foldenable = false
 			vim.wo.foldmethod = "manual"

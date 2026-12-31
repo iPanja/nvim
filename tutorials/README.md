@@ -7,18 +7,20 @@ Keep this page open beside your terminal. Pick one task, follow the steps once, 
 | Get comfortable moving around and editing | [First five minutes](01-basics.md) | `Esc`, `i`, `u`, `:q` |
 | Find a file and keep two places open | [Find and compare files](02-find-files.md) | `Space ff`, `Space wv`, `Space wp` |
 | Trace a function through a project | [Follow code and get back](03-follow-code.md) | `gd`, `Space cr`, `Ctrl-o` |
-| Review a PR, a commit, or unfinished work | [Read a Git review](04-review.md) | `Space gb` or `Space gl`, `]c`, `Space gs` |
+| Review a PR, a commit, or unfinished work | [Read a Git review](04-review.md) | `Space gb` or `Space gl`, `Space gj`, `Space gs` |
 | Give T3 Code precise feedback and check the fix | [Hand off review notes](05-handoff.md) | `Space aa`, `Space ay`, `Ctrl-l` |
+| Understand an error or warning | [Read diagnostics](06-diagnostics.md) | `Space cj`, `Space ck`, `Space cl`, `Space ct`, `Space cd` |
+| Ask about code or an error | [Ask a mentor](07-mentor.md) | `Space aq`, `Space ae`, `Space at` |
 
 **First real review?** Go straight to [the practice review](04-review.md#practice-on-one-commit). Then try [adding a comment](05-handoff.md#collect-two-comments) without sending it.
 
 ## How to read the keys
 
 - Start in Normal mode. Press `Esc` to leave typing or selection mode. Capital letters matter.
-- `Space gs` means tap Space, then g, then s. Pause after `Space g` to see the menu. If it disappears, press `Esc` and start again.
+- `Space gs` means tap and release Space, then press g, then s. On the Iris CE, holding Space switches layers. Pause after `Space g` to see the menu. If it disappears, press `Esc` and start again.
 - `Ctrl-o` means hold Control and tap the letter o. `]c` means tap the closing bracket, then lowercase c.
 - For commands starting with `:` or searches starting with `/`, type the text and press `Enter`.
-- A **picker** is a searchable list with a preview. Type part of a name, move with the arrow keys, and press `Enter` to choose. Press `Esc` to cancel.
+- A **picker** is a searchable list with a preview. Type part of a name, move with `Ctrl-j` and `Ctrl-k` or the arrow keys, and press `Enter` to choose. Press `Esc` to cancel.
 
 ## Where the keys come from
 

@@ -9,7 +9,7 @@
 3. Press `gd`. With one definition you go straight there, even across files. With several, preview the choices and press `Enter`. Use `zv` to reveal the cursor line if it's folded.
 4. Read the function. Find another call in its body and press `gd` again. Now press `Ctrl-o` once per jump to retrace the path. Press `Ctrl-i` to go forward again. Jump history belongs to the current window.
 
-**Try it in this checkout.** Open `lua/fletcher/plugins/review.lua`, press `zR`, then search for `/local parsed = hunks()`. Put the cursor on `hunks` and press `gd`. You should land on the local function that reads the review's parsed changes. Press `Ctrl-o` to return. Then try a call imported from another file in your own project.
+**Try it in this checkout.** Open `lua/fletcher/plugins/review.lua`, then search for `/local parsed = hunks()`. Put the cursor on `hunks` and press `gd`. You should land on the local function that reads the review's parsed changes. Press `Ctrl-o` to return. Then try a call imported from another file in your own project.
 
 ## Find the impact of a change
 
