@@ -16,6 +16,8 @@ I use a terminal alongside T3 Code or another agent app or CLI. Usually one orch
 
 Run `nvim` to browse the launch directory, or `nvim <file>` to open a file directly. Project searches use the enclosing worktree.
 
+New to Neovim? Follow the [short practice tutorials](tutorials/README.md) alongside your terminal. Start with [your first five minutes](tutorials/01-basics.md) or [review one commit](tutorials/04-review.md#practice-on-one-commit) without needing an open PR.
+
 ## Shortcut guide
 
 In Normal mode, press `Space` and pause for WhichKey. Press a group letter to see the next keys, or use `Space ?` to search mappings by description. For example, press `Space`, then `w`, then `v` to create a vertical split. Review and language shortcuts appear in the relevant buffers.
@@ -126,4 +128,4 @@ For more details, see `:help vim.pack` or the [Neovim package guide](https://neo
 
 All six sections of [REQUIREMENTS.md](REQUIREMENTS.md) have an initial implementation. Start with a real task. Try `Space gg` in a project with commits, search changes with `Space gs`, add a note with `Space aa`, and copy the feedback with `Space ay`. Check whether the folding and explorer contrast help you read the code. These interactions still need hands-on feedback.
 
-For the next change, describe one thing that got in the way and the behavior you want. Update the goal here and the matching requirement when it changes. Prefer existing defaults, document any new shortcuts, and follow the [implementation checks](REQUIREMENTS.md#implementation-checks). Leave automatic formatting, automatic pairing, and persistent review tracking for a concrete need.
+For the next change, describe one thing that got in the way and the behavior you want. Update the goal here and the matching requirement when it changes. Prefer existing defaults, update the shortcut guide and [practice tutorials](tutorials/README.md) when workflows change, and follow the [implementation checks](REQUIREMENTS.md#implementation-checks). Leave automatic formatting, automatic pairing, and persistent review tracking for a concrete need.

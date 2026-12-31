@@ -9,6 +9,7 @@ Build toward the [goals](README.md) one stage at a time. These are targets, not 
 - Use Space for both leaders, `unnamedplus` for the system clipboard, and hard tabs four columns wide.
 - Show absolute numbers on the current line and relative numbers elsewhere. Highlight the cursor line, disable wrapping, and keep the sign column visible.
 - Use native splits and jump history. Group window, buffer, and tab navigation under Space in WhichKey. Document custom mappings and keep buffer closing independent of the split layout.
+- Maintain short, task-based [tutorials](tutorials/README.md) for beginners. Distinguish native commands, plugin behavior, and custom shortcuts. Include a repeatable exercise and keep examples in sync with workflow changes.
 
 ## 2. Workspace and navigation
 
