@@ -1,0 +1,19 @@
+vim.g.diffs_review = { layout = "unified" }
+
+vim.pack.add({
+	"https://github.com/folke/snacks.nvim",
+	"https://github.com/shaunsingh/nord.nvim",
+	"https://github.com/nvim-tree/nvim-web-devicons",
+	"https://github.com/nvim-lualine/lualine.nvim",
+	"https://github.com/folke/which-key.nvim",
+	"https://github.com/mason-org/mason.nvim",
+	"https://github.com/neovim/nvim-lspconfig",
+	"https://github.com/nvim-treesitter/nvim-treesitter",
+	"https://github.com/barrettruth/diffs.nvim",
+	"https://github.com/barrettruth/diffs-collection.nvim",
+})
+
+require("fletcher.plugins.ui")
+require("fletcher.plugins.navigation")
+require("fletcher.plugins.languages")
+require("fletcher.plugins.review")

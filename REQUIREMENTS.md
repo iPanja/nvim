@@ -1,0 +1,47 @@
+# Neovim requirements
+
+Build toward the [goals](README.md) one stage at a time. These are targets, not a list of installed features. Use Neovim or plugin defaults unless a goal calls for a change. Keep essential shortcuts few and discoverable.
+
+## 1. Foundation
+
+- Support Neovim 0.12+ on Linux, macOS, and Windows. Prefer built-ins available in 0.12.
+- Enable `vim.loader` in `init.lua`. Under the Neovim config root, use `lua/fletcher/config` for settings, `utils` for shared helpers, and `plugins` grouped by purpose.
+- Use Space for both leaders, `unnamedplus` for the system clipboard, and hard tabs four columns wide.
+- Show absolute numbers on the current line and relative numbers elsewhere. Highlight the cursor line, disable wrapping, and keep the sign column visible.
+- Use native splits and jump history. Group window, buffer, and tab navigation under Space in WhichKey. Document custom mappings and keep buffer closing independent of the split layout.
+
+## 2. Workspace and navigation
+
+- Use one instance per project or worktree. Open a toggleable explorer at the launch directory unless a file or directory was specified explicitly.
+- Scope project actions to the enclosing Git worktree, falling back to the starting directory. Show hidden files, respect ignore rules with an override, and exclude `.git`.
+- Use adaptive picker previews for files, text, buffers, recent files, and symbols. Support searching the current buffer or word and resuming a search.
+- Quietly refresh visible clean files while reading, even without focus or buffer changes. Also check on return and allow manual refresh. Preserve unsaved work on changes, moves, or deletion. For conflicts, offer the disk version, comparison, or keeping edits. Warn before overwriting or recreating files.
+
+## 3. Appearance and code structure
+
+- Start with a readable theme and clear file, branch, and worktree context. Use Nerd Font icons in the tabline, statusline, completion menu, and explorer.
+- Keep explorer filenames high contrast across themes, including hidden and Git-modified files. Preserve colored icons and Git status indicators.
+- Use Tree-sitter where supported. Try opening source files with function bodies folded and signatures visible. Make expansion easy and keep review diffs readable.
+
+## 4. Language support
+
+- Support Lua, Go, Rust, TypeScript/JavaScript (including TSX and JSX), and Python with navigation, diagnostics, and completion. Add formatting, pairing, and server overrides as needed.
+
+## 5. Git and local review
+
+- Review from a fresh Neovim session in the existing checkout without needing a PR or running agent. Show the scope. Prefer the combined change from the chosen merge base through the working tree, including untracked files. Allow local-only or committed-only review. If the base is unknown, show local changes and offer base selection.
+- Prefer a scrollable patch, a toggleable file list, collapsible bulky changes, and jumps to source and back. Side-by-side comparison is optional.
+- Find changed files or search only added and removed lines. Keep deleted matches accessible in the diff. Start with existing Git tools for repository operations.
+
+## 6. Agent handoff and verification
+
+- Copy repository-relative paths with optional line ranges. Collect optional line comments as editable Markdown for the clipboard, identifying old lines when needed. Avoid persistent review tracking.
+- Keep agent tools and test runs external. Make it easy to jump to a reported file and line.
+
+## Environment
+
+- Available tools include Git, tree-sitter, curl, tar, Rust, Go, Node.js with npm or pnpm, ripgrep, fd, Lazygit, and delta. Account for npm when using Mason to install language servers.
+
+## Implementation checks
+
+This config is a Git repository. Keep checks light. Run `nvim --headless +qa` and inspect changed mappings with `:verbose map <key>` in the relevant mode. Leave behavior checks to the user. Do not create test projects or drive the UI.
