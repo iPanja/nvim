@@ -18,6 +18,9 @@ Build toward the [goals](README.md) one stage at a time. These are targets, not 
 - Use adaptive picker previews for files, text, buffers, recent files, and symbols. Support searching the current buffer or word and resuming a search.
 - Quietly refresh visible clean files while reading, even without focus or buffer changes. Also check on return and allow manual refresh. Preserve unsaved work on changes, moves, or deletion. For conflicts, offer the disk version, comparison, or keeping edits. Warn before overwriting or recreating files.
 
+- Copy worktree paths without switching the running instance. Save and confirm restoration of a manual file layout per root outside the checkout. Preserve normal startup and block restores with modified buffers.
+- Find existing source and test counterparts by filename using the worktree picker.
+
 ## 3. Appearance and code structure
 
 - Start with a readable theme and clear file, branch, and worktree context. Use Nerd Font icons in the tabline, statusline, completion menu, and explorer.
@@ -34,15 +37,24 @@ Build toward the [goals](README.md) one stage at a time. These are targets, not 
 
 ## 5. Git and local review
 
+- Use Commentary for line, motion and selection comments without changing the review base shortcut.
+- Keep Fugitive status, index comparison and blame under `Space g`. Offer Octo repository PRs and requested reviews through Snacks when GitHub CLI is installed. Keep local review independent of GitHub authentication and avoid automatic branch changes.
 - Review from a fresh Neovim session in the existing checkout without needing a PR or running agent. Show the scope. Prefer the combined change from the chosen merge base through the working tree, including untracked files. Allow local-only or committed-only review. If the base is unknown, show local changes and offer base selection.
 - Prefer a scrollable patch, a toggleable file list, collapsible bulky changes, and jumps to source and back. In unified reviews, map `Space gj` and `Space gk` to the plugin’s next and previous hunk jumps (`]c` and `[c`). Side-by-side comparison is optional.
 - Find changed files or search only added and removed lines. Keep deleted matches accessible in the diff. Start with existing Git tools for repository operations.
 
+- Use buffer-local Gitsigns navigation, preview and staging in source files. Keep unified review navigation intact. Copy remote commit links for clean tracked lines or selections.
+
 ## 6. Agent handoff and verification
 
 - Copy repository-relative paths with optional line ranges. Collect optional line comments as editable Markdown for the clipboard, identifying old lines when needed. Avoid persistent review tracking.
+- Import clipboard locations with optional columns relative to the worktree into quickfix. Support preview, list controls and next/previous jumps without running clipboard text.
+- Draft a second review from the current line or selection using the mentor provider. Ask for concrete failure cases and verification steps. Leave the draft unsent.
 - Keep orchestration and test runs external. Make it easy to jump to a reported file and line.
+- Open CodeCompanion’s inline prompt with `Space ai` for the buffer in Normal mode or selected whole lines in Visual mode. Default to OpenCode Build independently of mentor settings. Review changes with the plugin’s `ga` and `gr` for one hunk or `g2` and `g3` for all remaining hunks.
 - Offer on-demand CodeCompanion mentor chats rooted in the worktree. Default to OpenCode and let `Space am` choose Codex or Claude Code for new chats. Use `Space at` to toggle the last conversation and `Space ao` in chat for provider mode and model options.
+- Always start a fresh mentor session with `Space ac` in Normal mode. Use the selected provider and teaching prompt, omit the snippet and leave the question unsent. Keep CodeCompanion’s `gx` for clearing messages in the current chat.
+- Render Markdown live in CodeCompanion chats in Normal mode and show raw Markdown in Insert mode. Leave ordinary Markdown files unchanged.
 - Draft questions (`Space aq`), explanations (`Space ax`) and project practice comparisons (`Space ab`) from the current line or selection. Include live text and line diagnostics for `Space ae`. Show the draft before sending. Read the editable [teaching prompt](prompts/mentor.md) for each new chat and support quick and deep answers.
 - Request discussion-oriented agent modes by default, show agent approval requests, and allow switching to edits on explicit request. Keep credentials outside the repo.
 

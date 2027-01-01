@@ -11,6 +11,9 @@ Keep this page open beside your terminal. Pick one task, follow the steps once, 
 | Give T3 Code precise feedback and check the fix | [Hand off review notes](05-handoff.md) | `Space aa`, `Space ay`, `Ctrl-l` |
 | Understand an error or warning | [Read diagnostics](06-diagnostics.md) | `Space cj`, `Space ck`, `Space cl`, `Space ct`, `Space cd` |
 | Ask about code or an error | [Ask a mentor](07-mentor.md) | `Space aq`, `Space ae`, `Space at` |
+| Inspect staging or find a GitHub review | [Git and PR practice](08-git.md) | `Space gt`, `Space gd`, `Space gr` |
+| Separate concurrent assignments | [Worktrees and layouts](09-worktrees.md) | `Space gw`, `Space ss`, `Space sr` |
+| Trace a failure and review a fix | [Investigate a failure](10-verification.md) | `Space qp`, `Space ft`, `Space ar`, `Space gv` |
 
 **First real review?** Go straight to [the practice review](04-review.md#practice-on-one-commit). Then try [adding a comment](05-handoff.md#collect-two-comments) without sending it.
 
